@@ -1,5 +1,5 @@
--- VG iPhone Store: esquema inicial para Cloudflare D1
--- Mantém os mesmos campos usados pelo banco SQLite original.
+-- VG iPhone Store: esquema inicial para Cloudflare D1.
+-- Fotos ficam no bucket R2; D1 guarda somente a chave e o tipo MIME.
 
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS settings (
 CREATE TABLE IF NOT EXISTS images (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   mime TEXT NOT NULL,
-  data BLOB NOT NULL,
+  object_key TEXT NOT NULL UNIQUE,
   created_at INTEGER NOT NULL
 );
 
