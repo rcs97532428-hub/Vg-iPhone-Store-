@@ -1,0 +1,36 @@
+VG iPhone Store - onde cada arquivo vai
+
+Crie esta estrutura (no GitHub ou no computador) e coloque cada arquivo no lugar indicado.
+O nome do arquivo que chegou a voce mostra o caminho: "_" vira "/" (pasta).
+
+Na raiz do projeto:
+  server.js                       -> server.js
+  package.json                    -> package.json
+  Dockerfile                      -> Dockerfile
+  LEIA-ME.md                      -> LEIA-ME.md
+
+Pasta lib/:
+  lib_db.js                       -> lib/db.js
+  lib_validate.js                 -> lib/validate.js
+
+Pasta public/:
+  public_index.html               -> public/index.html
+  public_site.css                 -> public/site.css
+  public_site.js                  -> public/site.js
+
+Pasta public/admin/:
+  public_admin_index.html         -> public/admin/index.html
+  public_admin_admin.css          -> public/admin/admin.css
+  public_admin_admin.js           -> public/admin/admin.js
+
+Pasta scripts/:
+  scripts_seed-demo.js            -> scripts/seed-demo.js
+
+Pasta assets/ (nao e usada pelo servidor; e a logo para voce enviar no painel):
+  assets_logo-vg-iphone-store.jpg -> assets/logo-vg-iphone-store.jpg
+
+DICA no GitHub pelo iPhone: em "Add file > Create new file", digite o caminho no campo do nome
+(por exemplo public/admin/admin.js); as barras criam as pastas sozinhas. Depois cole o conteudo.
+Para a logo e outros arquivos ja prontos, use "Add file > Upload files".
+
+Depois siga o passo 2 do LEIA-ME.md (Railway, disco em /data, variavel ADMIN_PASSWORD).
