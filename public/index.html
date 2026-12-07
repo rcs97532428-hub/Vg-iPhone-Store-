@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR"{{THEMEATTR}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{CANON}}">
+<meta name="theme-color" content="{{THEMECOLOR}}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{SITENAME}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{CANON}}">
+{{OGIMAGE}}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>:root{--accent:{{ACCENT}};--on-accent:{{ONACCENT}}}</style>
+<link rel="stylesheet" href="/site.css?v={{V_CSS}}">
+<script type="application/ld+json">{{LD}}</script>
+</head>
+<body>
+<div class="announce" id="announce" hidden></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" id="brand" aria-label="Início"></a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#iphones">iPhones</a>
+      <a href="#acessorios" id="navAcc">Acessórios</a>
+      <a href="#onde">Onde estamos</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" id="navIg" target="_blank" rel="noopener" aria-label="Instagram" hidden></a>
+      <button class="icon-btn" id="navShare" aria-label="Compartilhar site" type="button"></button>
+      <a class="btn btn-sm btn-accent" id="navWa" target="_blank" rel="noopener" hidden>WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero"></section>
+
+  <section class="section wrap reveal" id="novidades" hidden>
+    <div class="sec-head"><h2>Novidades e ofertas</h2><p>O que acabou de chegar e o que está com preço especial.</p></div>
+    <div class="rail" id="railNew"></div>
+  </section>
+
+  <section class="section wrap reveal" id="maisvendidos" hidden>
+    <div class="sec-head"><h2>Mais vendidos</h2><p>Os queridinhos dos nossos clientes.</p></div>
+    <div class="rail" id="railBest"></div>
+  </section>
+
+  <section class="section wrap" id="iphones">
+    <div class="sec-head reveal"><h2>iPhones disponíveis</h2><p id="iphoneCount"></p></div>
+    <div class="toolbar reveal" id="toolbar">
+      <label class="search">
+        <span id="icoSearch"></span>
+        <input id="q" type="search" placeholder="Buscar modelo, cor ou capacidade…" autocomplete="off" enterkeyhint="search" aria-label="Buscar iPhone">
+      </label>
+      <div class="seg" id="segCond" role="group" aria-label="Estado">
+        <button type="button" data-v="" class="on">Todos</button>
+        <button type="button" data-v="novo">Novos</button>
+        <button type="button" data-v="seminovo">Seminovos</button>
+      </div>
+      <button class="btn btn-sm btn-soft" id="btnFilters" type="button" aria-expanded="false" aria-controls="filters"></button>
+    </div>
+    <div class="filters" id="filters" hidden>
+      <div class="f-group"><span class="f-label">Modelo</span><div class="chips" id="fModel"></div></div>
+      <div class="f-group"><span class="f-label">Capacidade</span><div class="chips" id="fCap"></div></div>
+      <div class="f-group f-price">
+        <span class="f-label">Preço até <b id="priceVal"></b></span>
+        <input type="range" id="fPrice" aria-label="Preço máximo">
+      </div>
+      <div class="f-group">
+        <span class="f-label">Ordenar</span>
+        <select id="fSort" aria-label="Ordenar">
+          <option value="rel">Relevância</option>
+          <option value="asc">Menor preço</option>
+          <option value="desc">Maior preço</option>
+          <option value="new">Mais recentes</option>
+        </select>
+      </div>
+      <button class="link-btn" id="fClear" type="button">Limpar filtros</button>
+    </div>
+    <div class="grid" id="gridPhones"></div>
+    <div class="empty" id="emptyPhones" hidden></div>
+  </section>
+
+  <section class="section wrap reveal" id="avisos" hidden>
+    <div class="notify">
+      <div>
+        <h3>Receba aviso quando chegar iPhone novo</h3>
+        <p>Nosso estoque gira rápido. Peça para ser avisado no WhatsApp e seja o primeiro a saber.</p>
+      </div>
+      <a class="btn btn-light" id="notifyBtn" target="_blank" rel="noopener">Quero ser avisado</a>
+    </div>
+  </section>
+
+  <section class="section wrap" id="acessorios" hidden>
+    <div class="sec-head reveal"><h2>Acessórios</h2><p>Capinhas, películas, carregadores e tudo para completar o seu iPhone.</p></div>
+    <div class="chips cat-chips reveal" id="catChips"></div>
+    <div class="grid grid-acc" id="gridAcc"></div>
+  </section>
+
+  <section class="section wrap" id="onde" hidden>
+    <div class="sec-head reveal"><h2>Onde estamos?</h2><p id="openLine"></p></div>
+    <div class="where reveal">
+      <div class="where-info" id="whereInfo"></div>
+      <div class="map" id="mapBox"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-name" id="footName"></div>
+        <p class="foot-tag" id="footTag"></p>
+      </div>
+      <div class="social" id="social"></div>
+    </div>
+    <div class="share-row" id="shareRow"></div>
+    <p class="legal">iPhone e Apple são marcas registradas da Apple Inc. Esta é uma loja independente, sem vínculo com a Apple. Preços e disponibilidade sujeitos a alteração sem aviso prévio.</p>
+  </div>
+</footer>
+
+<a class="wa-fab" id="waFab" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" hidden></a>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-x" data-close aria-label="Fechar" type="button"></button>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:24px;text-align:center">Ative o JavaScript para ver o catálogo, ou chame a gente no WhatsApp: <a href="{{WA}}">{{WA}}</a></p></noscript>
+
+<script type="application/json" id="boot">{{BOOT}}</script>
+<script src="/site.js?v={{V_JS}}" defer></script>
+</body>
+</html>
